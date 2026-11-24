@@ -1,0 +1,9 @@
+default:
+  requireModule:
+    - ts-node/register
+  require:
+    - src/cucumber/**/*.ts
+  format:
+    - progress-bar
+    - html:reports/report.html
+  publishQuiet: true

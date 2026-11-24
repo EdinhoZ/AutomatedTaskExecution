@@ -1,0 +1,104 @@
+OPEN_PRODUCT_PAGE:
+  intent: open_product_page
+  arguments: {}
+  type: navigation
+  description: "Open product page on Website A"
+  action:
+    type: navigate
+    page: product
+
+ADD_TO_CART:
+  intent: add_to_cart
+  arguments: {}
+  type: interaction
+  description: "Click Add to Cart button on Website A"
+  targets:
+    - strategy: role
+      role: button
+      name: "Add to Cart"
+      exact: true
+    - strategy: testId
+      value: "add-cart"
+    - strategy: css
+      value: ".add-to-cart"
+  action:
+    type: click
+
+VERIFY_CART:
+  intent: verify_cart
+  arguments: {}
+  type: verification
+  description: "Verify product appears in Website A cart"
+  target:
+    strategy: testId
+    value: "cart-item"
+    first: true
+  assertion:
+    type: visible
+
+SEARCH_CONTENT:
+  intent: search
+  arguments: { query: query }
+  type: composite
+  description: "Search products on Website A using placeholder + Enter"
+  steps:
+    - type: interaction
+      target:
+        strategy: placeholder
+        value: "Search products"
+      action:
+        type: fill
+        value: "${query}"
+    - type: interaction
+      target:
+        strategy: placeholder
+        value: "Search products"
+      action:
+        type: press
+        key: "Enter"
+
+VERIFY_SEARCH_RESULTS:
+  intent: verify_search_results
+  arguments: {}
+  type: verification
+  description: "Verify search results on Website A"
+  target:
+    strategy: testId
+    value: "search-result-item"
+    first: true
+  assertion:
+    type: visible
+
+CLICK_ELEMENT:
+  intent: click
+  arguments: { targetKey: element }
+  type: interaction
+  element: "${targetKey}"
+  action:
+    type: click
+
+FILL_FIELD:
+  intent: fill
+  arguments: { targetKey: element, text: value }
+  type: interaction
+  element: "${targetKey}"
+  action:
+    type: fill
+    value: "${text}"
+
+PRESS_KEY:
+  intent: press
+  arguments: { targetKey: element, key: key }
+  type: interaction
+  element: "${targetKey}"
+  action:
+    type: press
+    key: "${key}"
+
+VERIFY_ELEMENT_VISIBLE:
+  intent: verify_visible
+  arguments: { targetKey: element }
+  type: verification
+  element: "${targetKey}"
+  assertion:
+    type: visible

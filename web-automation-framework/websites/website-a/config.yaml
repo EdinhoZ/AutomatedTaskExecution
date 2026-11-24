@@ -1,0 +1,29 @@
+name: Website A
+baseUrl: http://127.0.0.1:4100/website-a
+headless: true
+
+pages:
+  inicial: /
+  product: /product
+  cart: /cart
+  contactos: /contact
+
+elements:
+  search box:
+    - strategy: placeholder
+      value: Search products
+  search results:
+    - strategy: testId
+      value: search-result-item
+      first: true
+  Add to Cart:
+    - strategy: role
+      role: button
+      name: Add to Cart
+      exact: true
+
+timeouts:
+  action: 5000
+  navigation: 10000
+  assertion: 5000
+

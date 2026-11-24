@@ -1,0 +1,13 @@
+name: examples
+baseUrl: https://example.com
+headless: false
+
+pages:
+  inicial: https://example.com/
+  contactos: https://example.org/
+
+timeouts:
+  action: 5000
+  navigation: 10000
+  assertion: 5000
+

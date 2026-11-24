@@ -1,0 +1,159 @@
+name: youtube
+baseUrl: https://www.youtube.com
+headless: false
+
+pages:
+  inicial: /
+  home: /
+
+timeouts:
+  action: 5000
+  navigation: 15000
+  assertion: 15000
+
+consent:
+  detectText: "Before you continue to YouTube"
+  rejectButton: "Reject all"
+  rejectSelector: "button[aria-label*='Reject'], form:last-of-type button"
+  timeoutMs: 10000
+  waitAfterDismissMs: 2000
+
+elements:
+  channel name:
+    - strategy: css
+      value: "#owner #channel-name a, ytd-video-owner-renderer a"
+      first: true
+    - strategy: css
+      value: "ytd-video-renderer #channel-name a"
+      first: true
+    - strategy: css
+      value: "ytd-channel-name a"
+      first: true
+  about tab:
+    - strategy: css
+      value: "#channel-header-container button:has-text('more'), yt-description-preview-view-model"
+      first: true
+    - strategy: css
+      value: "tp-yt-paper-tab[aria-label='About']"
+      first: true
+    - strategy: xpath
+      value: "//tp-yt-paper-tab[.//yt-formatted-string[normalize-space()='About']]"
+    - strategy: css
+      value: "#tabsContent tp-yt-paper-tab:last-of-type"
+      first: true
+  channel description:
+    - strategy: css
+      value: "ytd-channel-description-view-model, ytd-about-channel-view-model, yt-description-preview-view-model"
+      first: true
+    - strategy: css
+      value: "tp-yt-paper-dialog #description-container, tp-yt-paper-dialog yt-formatted-string"
+      first: true
+    - strategy: css
+      value: "ytd-channel-about-metadata-renderer yt-formatted-string#description"
+      first: true
+    - strategy: css
+      value: "div#description-container, #channel-tagline"
+      first: true
+  video player:
+    - strategy: css
+      value: "ytd-watch-flexy video.html5-main-video, #player-container video.html5-main-video"
+      first: true
+    - strategy: css
+      value: "ytd-watch-flexy #movie_player"
+      first: true
+    - strategy: css
+      value: "video.html5-main-video"
+      first: true
+    - strategy: css
+      value: "#movie_player, div.html5-video-player"
+      first: true
+  mute button:
+    - strategy: css
+      value: "button.ytp-mute-button"
+      first: true
+    - strategy: css
+      value: "button[aria-label*='Mute'], button[aria-label*='Unmute'], button[aria-label*='Desativar som'], button[aria-label*='Ativar som']"
+      first: true
+  video description:
+    - strategy: css
+      value: "#description-inline-expander, ytd-watch-metadata #description"
+      first: true
+    - strategy: css
+      value: "#description.ytd-watch-metadata, #bottom-row #description"
+      first: true
+  side panel:
+    - strategy: css
+      value: "ytd-watch-flexy #secondary, #secondary-inner, #columns #secondary"
+      first: true
+    - strategy: css
+      value: "ytd-watch-next-secondary-results-renderer, #related"
+      first: true
+    - strategy: css
+      value: "ytd-compact-video-renderer"
+      first: true
+  video action menu:
+    - strategy: css
+      value: "ytd-video-renderer #menu yt-icon-button#button, ytd-video-renderer yt-icon-button.dropdown-trigger"
+      first: true
+    - strategy: css
+      value: "ytd-video-renderer button[aria-label*='Action menu'], ytd-video-renderer button[aria-label*='ações']"
+      first: true
+    - strategy: css
+      value: "ytd-video-renderer yt-icon-button"
+      first: true
+  add to queue option:
+    - strategy: css
+      value: "ytd-menu-service-item-renderer:has-text('queue'), ytd-menu-service-item-renderer:has-text('fila')"
+      first: true
+    - strategy: css
+      value: "ytd-menu-service-item-renderer:has-text('Queue'), ytd-menu-service-item-renderer:has-text('Fila')"
+      first: true
+    - strategy: css
+      value: "ytd-menu-popup-renderer tp-yt-paper-item:first-of-type, ytd-menu-service-item-renderer:first-of-type"
+      first: true
+  add to watch list:
+    - strategy: css
+      value: "ytd-video-renderer button[aria-label*='queue'], ytd-video-renderer button[aria-label*='fila']"
+      first: true
+    - strategy: css
+      value: "ytd-video-renderer button[aria-label*='Queue'], ytd-video-renderer button[aria-label*='Fila']"
+      first: true
+    - strategy: css
+      value: "ytd-video-renderer #hover-overlays button"
+      first: true
+  add to queue:
+    - strategy: css
+      value: "ytd-video-renderer button[aria-label*='queue'], ytd-video-renderer button[aria-label*='fila']"
+      first: true
+    - strategy: css
+      value: "ytd-video-renderer button[aria-label*='Queue'], ytd-video-renderer button[aria-label*='Fila']"
+      first: true
+  watch list queue:
+    - strategy: css
+      value: "button.ytp-miniplayer-expand-watch-page-button, ytd-miniplayer button[aria-label*='Expand'], ytd-miniplayer button[aria-label*='Maximizar']"
+      first: true
+    - strategy: css
+      value: "ytd-miniplayer #video-container, ytd-miniplayer ytd-playlist-panel-video-renderer a"
+      first: true
+    - strategy: css
+      value: "ytd-miniplayer a#wc-endpoint, ytd-miniplayer .info-bar"
+      first: true
+    - strategy: css
+      value: "button[aria-label*='Expand'], button[aria-label*='Maximizar'], button[aria-label*='expand']"
+      first: true
+    - strategy: css
+      value: "ytd-miniplayer ytd-playlist-panel-video-renderer"
+      first: true
+    - strategy: css
+      value: "ytd-miniplayer[active]"
+      first: true
+  queue:
+    - strategy: css
+      value: "ytd-miniplayer, ytd-miniplayer[active]"
+      first: true
+    - strategy: css
+      value: "ytd-miniplayer-queue-card, ytd-miniplayer .title-container"
+      first: true
+    - strategy: css
+      value: "#queue, ytd-playlist-panel-renderer"
+      first: true

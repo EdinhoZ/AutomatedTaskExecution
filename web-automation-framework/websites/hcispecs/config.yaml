@@ -1,0 +1,14 @@
+name: HCIspecs
+baseUrl: https://hcispecs.di.uminho.pt
+headless: false
+
+pages:
+  inicial: /
+  modelos: /models/
+  pesquisa: /search/
+
+timeouts:
+  action: 5000
+  navigation: 15000
+  assertion: 10000
+

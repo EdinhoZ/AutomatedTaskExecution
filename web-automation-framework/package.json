@@ -1,0 +1,59 @@
+{
+  "name": "web-automation-framework",
+  "version": "1.0.0",
+  "description": "Generic Gherkin-to-Playwright multi-website test automation framework",
+  "main": "dist/src/cucumber/steps.js",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "node scripts/run-tests.cjs",
+    "test:unit": "npx ts-node tests/unit.test.ts",
+    "test:validation": "npx ts-node tests/multiWebsiteValidation.test.ts",
+    "test:e2e": "npx ts-node tests/cucumberE2E.test.ts",
+    "test:website-a": "cross-env SITE=website-a node scripts/run-tests.cjs features/shopping.feature",
+    "test:website-b": "cross-env SITE=website-b node scripts/run-tests.cjs features/shopping.feature",
+    "test:website-c": "cross-env SITE=website-c node scripts/run-tests.cjs features/shopping.feature",
+    "test:youtube": "node scripts/run-tests.cjs --site=youtube",
+    "test:youtube:search": "node scripts/run-tests.cjs --site=youtube --feature=video_search",
+    "test:youtube:channel": "node scripts/run-tests.cjs --site=youtube --feature=channel_navigation",
+    "test:youtube:play": "node scripts/run-tests.cjs --site=youtube --feature=play_video",
+    "test:youtube:collection": "node scripts/run-tests.cjs --site=youtube --feature=youtube_collection",
+    "test:twitch": "node scripts/run-tests.cjs --site=twitch",
+    "test:twitch:search": "node scripts/run-tests.cjs --site=twitch --feature=video_search",
+    "test:twitch:channel": "node scripts/run-tests.cjs --site=twitch --feature=channel_navigation",
+    "test:twitch:play": "node scripts/run-tests.cjs --site=twitch --feature=play_video",
+    "test:hcispecs": "cross-env SITE=hcispecs node scripts/run-tests.cjs features/hcispecs_search.feature",
+    "test:nav": "cross-env SITE=examples node scripts/run-tests.cjs features/navigation.feature",
+    "test:continente": "node scripts/run-tests.cjs --site=continente --feature=continente_cart --feature=continente_collection",
+    "test:continente:cart": "node scripts/run-tests.cjs --site=continente --feature=continente_cart",
+    "test:continente:collection": "node scripts/run-tests.cjs --site=continente --feature=continente_collection",
+    "codegen:continente": "playwright codegen https://www.continente.pt/",
+    "codegen:youtube": "npx playwright codegen https://www.youtube.com/",
+    "codegen:hcispecs": "npx playwright codegen https://hcispecs.di.uminho.pt/",
+    "test:controls": "npx ts-node tests/executionController.test.ts"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "gherkin",
+    "typescript",
+    "automation"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "js-yaml": "^4.1.1"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@cucumber/gherkin": "42.0.1",
+    "@cucumber/messages": "34.2.1",
+    "@playwright/test": "^1.64.1",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^24.12.2",
+    "cross-env": "^10.1.0",
+    "playwright": "^1.64.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

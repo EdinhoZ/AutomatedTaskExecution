@@ -1,0 +1,27 @@
+name: Website B
+baseUrl: http://127.0.0.1:4100/website-b
+headless: true
+
+pages:
+  inicial: /
+  product: /items/featured
+  cart: /basket
+  contactos: /help
+
+timeouts:
+  action: 5000
+  navigation: 10000
+  assertion: 5000
+
+elements:
+  search box:
+    - strategy: label
+      value: Find item
+  search results:
+    - strategy: css
+      value: .catalog-card
+      first: true
+  submit search:
+    - strategy: css
+      value: '#btn-find'
+

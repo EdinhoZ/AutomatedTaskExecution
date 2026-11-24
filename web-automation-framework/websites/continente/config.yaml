@@ -1,0 +1,67 @@
+name: Continente
+baseUrl: https://www.continente.pt
+headless: false
+
+pages:
+  inicial: /
+
+elements:
+  search box:
+    - strategy: css
+      value: "#input-custom-label-search"
+    - strategy: css
+      value: "input[type='search'][name='q']:visible"
+  first search result:
+    - strategy: css
+      value: ".product-grid .ct-pdp-link a h2"
+      first: true
+  add to cart button:
+    - strategy: css
+      value: "button.js-add-to-cart-button:visible"
+  quantity input:
+    - strategy: css
+      value: "input.add-to-cart-quantity:visible"
+  cart link:
+    - strategy: css
+      value: ".minicart-link:visible"
+  cart contents:
+    - strategy: css
+      value: "#minicart-products-container:visible"
+  cart item:
+    - strategy: css
+      value: "#minicart-products-container .ct-minicart-name:visible"
+      first: true
+  cart count:
+    - strategy: css
+      value: ".minicart-total:visible .minicart-quantity"
+  empty cart:
+    - strategy: text
+      value: "O seu carrinho está vazio"
+      exact: true
+  remove cart item:
+    - strategy: css
+      value: "#minicart-products-container .minicart-remove-product:visible"
+      first: true
+  clear cart button:
+    - strategy: css
+      value: ".minicart-popover .minicart-clean-button:visible"
+  confirm clear cart:
+    - strategy: role
+      role: button
+      name: Confirmar
+      exact: true
+      scope:
+        strategy: css
+        value: "#confirm-clean-cart-modal:visible"
+
+timeouts:
+  action: 8000
+  navigation: 20000
+  assertion: 12000
+
+consent:
+  rejectButton: "Rejeitar"
+  rejectSelector: "#CybotCookiebotDialogBodyButtonDecline:visible"
+  preferencesSelector: "#CybotCookiebotDialogBodyLevelButtonCustomize:visible"
+  timeoutMs: 8000
+  waitAfterDismissMs: 300

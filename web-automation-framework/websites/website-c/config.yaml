@@ -1,0 +1,14 @@
+name: Website C
+baseUrl: http://127.0.0.1:4100/website-c
+headless: true
+
+pages:
+  inicial: /
+  product: /shop/item
+  cart: /checkout
+
+timeouts:
+  action: 5000
+  navigation: 10000
+  assertion: 5000
+

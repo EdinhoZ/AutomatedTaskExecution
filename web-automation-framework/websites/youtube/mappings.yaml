@@ -1,0 +1,97 @@
+SEARCH_CONTENT:
+  intent: search
+  arguments: { query: query }
+  type: composite
+  description: "Search for videos on YouTube"
+  steps:
+    - type: interaction
+      target:
+        strategy: css
+        value: "input[name='search_query']"
+      action:
+        type: fill
+        value: "${query}"
+    - type: interaction
+      targets:
+        - strategy: role
+          role: button
+          name: "Search"
+          exact: true
+          child: "div"
+        - strategy: css
+          value: "button[aria-label='Search']"
+      action:
+        type: click
+
+VERIFY_SEARCH_RESULTS:
+  intent: verify_search_results
+  arguments: {}
+  type: verification
+  description: "Verify search results container or video items are visible"
+  targets:
+    - strategy: css
+      value: "ytd-video-renderer"
+      first: true
+    - strategy: css
+      value: "ytd-search"
+      first: true
+  assertion:
+    type: visible
+    timeoutMs: 15000
+
+SELECT_FIRST_RESULT:
+  intent: select_first_result
+  arguments: {}
+  type: interaction
+  description: "Click the first video result"
+  targets:
+    - strategy: css
+      value: "ytd-video-renderer a#video-title"
+      first: true
+    - strategy: css
+      value: "ytd-item-section-renderer ytd-video-renderer:first-of-type a#video-title"
+      first: true
+    - strategy: css
+      value: "ytd-video-renderer h3 a"
+      first: true
+  action:
+    type: click
+
+CLICK_ELEMENT:
+  intent: click
+  arguments: { target: element }
+  type: interaction
+  description: "Click a named element defined in config"
+  element: "${target}"
+  action:
+    type: click
+
+PRESS_KEY:
+  intent: press
+  arguments: { target: element, key: key }
+  type: interaction
+  description: "Press a key on a named element defined in config"
+  element: "${target}"
+  action:
+    type: press
+    key: "${key}"
+
+FILL_FIELD:
+  intent: fill
+  arguments: { target: element, value: value }
+  type: interaction
+  description: "Fill a named element defined in config"
+  element: "${target}"
+  action:
+    type: fill
+    value: "${value}"
+
+VERIFY_VISIBLE:
+  intent: verify_visible
+  arguments: { target: element }
+  type: verification
+  description: "Verify a named element is visible"
+  element: "${target}"
+  assertion:
+    type: visible
+    timeoutMs: 10000

@@ -1,0 +1,32 @@
+OPEN_PRODUCT_PAGE:
+  intent: open_product_page
+  arguments: {}
+  type: navigation
+  description: "Open product page on Website C"
+  action:
+    type: navigate
+    page: product
+
+ADD_TO_CART:
+  intent: add_to_cart
+  arguments: {}
+  type: interaction
+  description: "Click buy button via XPath on Website C"
+  target:
+    strategy: xpath
+    value: "//section[@id='offer']//button[@data-action='buy']"
+  action:
+    type: click
+
+VERIFY_CART:
+  intent: verify_cart
+  arguments: {}
+  type: verification
+  description: "Verify cart badge on Website C"
+  target:
+    strategy: css
+    value: "#bag-status"
+  assertion:
+    type: containsText
+    value: "In bag: 1"
+

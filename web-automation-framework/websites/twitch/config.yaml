@@ -1,0 +1,121 @@
+name: twitch
+baseUrl: https://www.twitch.tv
+headless: false
+
+pages:
+  inicial: /
+  home: /
+  directory: /directory
+
+timeouts:
+  action: 7000
+  navigation: 20000
+  assertion: 15000
+
+consent:
+  detectText: "cookies"
+  rejectButton: "Accept"
+  rejectSelector: "button[data-a-target='consent-banner-accept'], button:has-text('Accept'), button:has-text('Aceitar')"
+  timeoutMs: 8000
+  waitAfterDismissMs: 1500
+
+elements:
+  search input:
+    - strategy: css
+      value: "input[data-a-target='tw-input']"
+      first: true
+    - strategy: css
+      value: "input[type='search']"
+      first: true
+  channel name:
+    - strategy: css
+      value: "a[data-a-target='user-channel-link'], h1[data-a-target='stream-title']"
+      first: true
+    - strategy: css
+      value: "h1.tw-title, h2[data-a-target='channel-header-title']"
+      first: true
+    - strategy: css
+      value: "h1, h2"
+      first: true
+  about tab:
+    - strategy: css
+      value: "h2:has-text('About'), h3:has-text('About'), h2:has-text('Sobre')"
+      first: true
+    - strategy: css
+      value: "a[data-a-target='channel-home-tab-About'], a[href$='/about']"
+      first: true
+    - strategy: xpath
+      value: "//*[self::h2 or self::h3 or self::a][contains(text(), 'About') or contains(text(), 'Sobre')]"
+      first: true
+    - strategy: css
+      value: "nav a:has-text('About'), nav a:has-text('Sobre')"
+      first: true
+  channel description:
+    - strategy: css
+      value: "div:has(> h2:has-text('About')), div:has(> h3:has-text('About')), div:has(> h2:has-text('Sobre'))"
+      first: true
+    - strategy: css
+      value: "[data-a-target='about-channel-description'], div.about-section, div.about-section__description"
+      first: true
+    - strategy: css
+      value: "div[data-target='about-panel'], div.channel-info-content"
+      first: true
+    - strategy: xpath
+      value: "//*[contains(text(), 'followers') or contains(text(), 'seguidores') or contains(text(), 'great')]"
+      first: true
+    - strategy: css
+      value: "div:has(> h4:has-text('About')), div:has(> h4:has-text('Sobre'))"
+      first: true
+  video player:
+    - strategy: css
+      value: "div[data-a-target='video-player'], div.video-player"
+      first: true
+    - strategy: css
+      value: "video"
+      first: true
+  mute button:
+    - strategy: css
+      value: "button[data-a-target='player-mute-unmute-button']"
+      first: true
+    - strategy: css
+      value: "button[aria-label*='Mute'], button[aria-label*='Unmute'], button[aria-label*='Desativar som'], button[aria-label*='Ativar som']"
+      first: true
+  video description:
+    - strategy: css
+      value: "h2[data-a-target='stream-title'], h1[data-a-target='stream-title'], div[data-a-target='stream-title']"
+      first: true
+    - strategy: css
+      value: "div[data-target='channel-header'], div.channel-info-content"
+      first: true
+    - strategy: css
+      value: "div.about-section, div:has(> h2:has-text('About'))"
+      first: true
+  side panel:
+    - strategy: css
+      value: "div[data-a-target='chat-room-component'], section[data-test-selector='chat-room-component-layout']"
+      first: true
+    - strategy: css
+      value: "div.stream-chat, textarea[data-a-target='chat-input'], div.chat-room"
+      first: true
+    - strategy: css
+      value: "*:has-text('Stream Chat'):visible, [aria-label*='Chat']:visible"
+      first: true
+    - strategy: css
+      value: "div.right-column, div[data-target='right-column-container']"
+      first: true
+  video action menu:
+    - strategy: css
+      value: "div[data-a-target='user-channel-link'], h1[data-a-target='stream-title']"
+      first: true
+  add to queue option:
+    - strategy: css
+      value: "button[data-a-target='follow-button'], button:has-text('Follow')"
+      first: true
+  add to watch list:
+    - strategy: css
+      value: "button[data-a-target='follow-button'], button:has-text('Follow')"
+      first: true
+  watch list queue:
+    - strategy: css
+      value: "div[data-a-target='video-player'], div.video-player"
+      first: true

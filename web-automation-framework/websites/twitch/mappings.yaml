@@ -1,0 +1,106 @@
+SEARCH_CONTENT:
+  intent: search
+  arguments: { query: query }
+  type: composite
+  description: "Search for channels or games on Twitch"
+  steps:
+    - type: interaction
+      targets:
+        - strategy: css
+          value: "input[data-a-target='tw-input']"
+          first: true
+        - strategy: css
+          value: "input[type='search']"
+          first: true
+      action:
+        type: fill
+        value: "${query}"
+    - type: interaction
+      action:
+        type: pressKey
+        value: "Enter"
+
+VERIFY_SEARCH_RESULTS:
+  intent: verify_search_results
+  arguments: {}
+  type: verification
+  description: "Verify that search results or stream cards are visible"
+  targets:
+    - strategy: css
+      value: "div[data-target='channel-header'], [data-a-target='search-results-channel-card']"
+      first: true
+    - strategy: css
+      value: "a[data-a-target='preview-card-image-link']"
+      first: true
+    - strategy: css
+      value: "div.search-results"
+      first: true
+    - strategy: css
+      value: "main"
+      first: true
+  assertion:
+    type: visible
+    timeoutMs: 15000
+
+SELECT_FIRST_RESULT:
+  intent: select_first_result
+  arguments: {}
+  type: interaction
+  description: "Click the first search result"
+  targets:
+    - strategy: css
+      value: "main a[href^='/'][class*='tw-link'], main div.search-results a[href^='/']"
+      first: true
+    - strategy: css
+      value: "main a:has(p), main div:has(> a) a[href^='/']"
+      first: true
+    - strategy: css
+      value: "a[data-a-target='preview-card-image-link']"
+      first: true
+    - strategy: css
+      value: "div[data-target='channel-header'] a"
+      first: true
+    - strategy: css
+      value: "h2 a, h3 a"
+      first: true
+  action:
+    type: click
+
+CLICK_ELEMENT:
+  intent: click
+  arguments: { target: element }
+  type: interaction
+  description: "Click a named element defined in config"
+  element: "${target}"
+  action:
+    type: click
+
+PRESS_KEY:
+  intent: press
+  arguments: { target: element, key: key }
+  type: interaction
+  description: "Press a key on a named element defined in config"
+  element: "${target}"
+  action:
+    type: press
+    key: "${key}"
+
+FILL_FIELD:
+  intent: fill
+  arguments: { target: element, value: value }
+  type: interaction
+  description: "Fill a named element defined in config"
+  element: "${target}"
+  action:
+    type: fill
+    value: "${value}"
+
+VERIFY_VISIBLE:
+  intent: verify_visible
+  arguments: { target: element }
+  type: verification
+  description: "Verify a named element is visible"
+  element: "${target}"
+  assertion:
+    type: visible
+    timeoutMs: 10000

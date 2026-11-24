@@ -1,0 +1,110 @@
+SEARCH_CONTENT:
+  intent: search
+  arguments: { query: query }
+  type: composite
+  steps:
+    - type: interaction
+      element: search box
+      action: { type: fill, value: "${query}" }
+    - type: interaction
+      element: search box
+      action: { type: press, key: Enter }
+
+SELECT_FIRST_RESULT:
+  intent: select_first_result
+  arguments: {}
+  type: interaction
+  element: first search result
+  action: { type: click }
+
+SELECT_RESULT:
+  intent: select_result
+  arguments: { position: index }
+  type: interaction
+  target:
+    strategy: css
+    value: ".product-grid .ct-pdp-link a h2"
+    index: "${position}"
+  action: { type: click }
+
+ADD_TO_CART:
+  intent: add_to_cart
+  arguments: {}
+  type: interaction
+  element: add to cart button
+  action: { type: click }
+
+VERIFY_CART:
+  intent: verify_cart
+  arguments: {}
+  type: verification
+  element: cart item
+  assertion: { type: visible }
+
+VERIFY_CART_COUNT:
+  intent: verify_cart_count
+  arguments: { count: value }
+  type: verification
+  element: cart count
+  assertion: { type: textEquals, value: "${count}" }
+
+SET_QUANTITY:
+  intent: set_quantity
+  arguments: { qty: value }
+  type: composite
+  description: Update the quantity on a product page after adding the product
+  steps:
+    - type: interaction
+      element: quantity input
+      action: { type: fill, value: "${qty}" }
+    - type: interaction
+      element: quantity input
+      action: { type: press, key: Tab }
+
+VERIFY_CART_ITEM:
+  intent: verify_cart_item
+  arguments: { term: query }
+  type: verification
+  element: cart contents
+  assertion: { type: containsText, value: "${term}" }
+
+REMOVE_FROM_CART:
+  intent: remove_from_cart
+  arguments: {}
+  type: interaction
+  description: Remove the first displayed item from the open cart
+  element: remove cart item
+  action: { type: click }
+
+CLEAR_CART:
+  intent: clear_cart
+  arguments: {}
+  type: composite
+  steps:
+    - type: interaction
+      element: clear cart button
+      action: { type: click }
+    - type: interaction
+      element: confirm clear cart
+      action: { type: click }
+
+CLICK_ELEMENT:
+  intent: click
+  arguments: { target: element }
+  type: interaction
+  element: "${target}"
+  action: { type: click }
+
+FILL_FIELD:
+  intent: fill
+  arguments: { target: element, text: value }
+  type: interaction
+  element: "${target}"
+  action: { type: fill, value: "${text}" }
+
+VERIFY_ELEMENT_VISIBLE:
+  intent: verify_visible
+  arguments: { target: element }
+  type: verification
+  element: "${target}"
+  assertion: { type: visible }

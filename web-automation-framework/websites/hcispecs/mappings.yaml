@@ -1,0 +1,40 @@
+SEARCH_CONTENT:
+  intent: search
+  arguments: { query: query }
+  type: composite
+  description: "Open repository search and type query on HCIspecs (live search)"
+  steps:
+    - type: interaction
+      target:
+        strategy: role
+        role: link
+        name: "Search repository"
+        exact: true
+      action:
+        type: click
+    - type: interaction
+      targets:
+        - strategy: placeholder
+          value: "Search models, datasets, publications, tools..."
+          exact: true
+        - strategy: css
+          value: "#searchInput"
+      action:
+        type: fill
+        value: "${query}"
+
+VERIFY_SEARCH_RESULTS:
+  intent: verify_search_results
+  arguments: {}
+  type: verification
+  description: "Verify search result items appear inside #searchResults on HCIspecs"
+  targets:
+    - strategy: css
+      value: ".result-item"
+      scope:
+        strategy: css
+        value: "#searchResults"
+      first: true
+  assertion:
+    type: visible
+    timeoutMs: 10000
