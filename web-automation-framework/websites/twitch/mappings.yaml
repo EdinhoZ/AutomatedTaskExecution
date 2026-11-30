@@ -104,3 +104,23 @@ VERIFY_VISIBLE:
   assertion:
     type: visible
     timeoutMs: 10000
+
+PAUSE_VIDEO:
+  intent: pause_video
+  arguments: {}
+  type: interaction
+  description: "Pause stream playback on Twitch"
+  element: video player
+  action:
+    type: press
+    key: " "
+
+RESUME_VIDEO:
+  intent: resume_video
+  arguments: {}
+  type: interaction
+  description: "Resume stream playback on Twitch"
+  element: video player
+  action:
+    type: press
+    key: " "

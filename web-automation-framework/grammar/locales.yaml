@@ -22,6 +22,8 @@ en:
     verify_no_results:         [verify no results]
     verify_cart:               [verify cart]
     wait:                      [wait]
+    pause_video:               [pause video, pause the video]
+    resume_video:              [resume video, resume the video, play video, play the video]
   forms:
     navigate:                  ["%navigate"]
     go_back:                   ["%go_back"]
@@ -45,6 +47,8 @@ en:
     verify_no_results:         ["%verify_no_results"]
     verify_cart:               ["%verify_cart"]
     wait:                      ["%wait"]
+    pause_video:               ["%pause_video"]
+    resume_video:              ["%resume_video"]
 pt:
   vocabulary:
     subject: [que o utilizador, o utilizador, eu]
@@ -86,6 +90,8 @@ pt:
     toCart: [ao carrinho]
     cartItem: [o produto, o artigo]
     inCart: [deve aparecer no carrinho]
+    pauseVideo: [pausa o vídeo, pausa o video, pausa a reprodução, pausa a reproducao]
+    resumeVideo: [retoma o vídeo, retoma o video, retoma a reprodução, retoma a reproducao, reproduz o vídeo, reproduz o video]
   forms:
     navigate: ["%subject? %open %page? $page"]
     open_product_page: ["%subject? %open %productPage"]
@@ -108,3 +114,5 @@ pt:
     verify_visible: ["%element? $element %visible"]
     add_to_cart: ["%subject? %add %product? %toCart"]
     verify_cart: ["%cartItem %inCart"]
+    pause_video: ["%subject? %pauseVideo"]
+    resume_video: ["%subject? %resumeVideo"]

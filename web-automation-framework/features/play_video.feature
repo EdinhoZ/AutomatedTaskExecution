@@ -7,9 +7,9 @@ Feature: Media playback and interface controls
     And select first result
     Then verify visible element="video player"
     When click element="mute button"
-    And press key="k" element="video player"
+    And pause video
     And click element="mute button"
-    And press key="k" element="video player"
+    And resume video
     And wait seconds="10"
     Then verify visible element="video description"
     And verify visible element="side panel"

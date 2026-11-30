@@ -95,3 +95,23 @@ VERIFY_VISIBLE:
   assertion:
     type: visible
     timeoutMs: 10000
+
+PAUSE_VIDEO:
+  intent: pause_video
+  arguments: {}
+  type: interaction
+  description: "Pause video playback on YouTube"
+  element: video player
+  action:
+    type: press
+    key: "k"
+
+RESUME_VIDEO:
+  intent: resume_video
+  arguments: {}
+  type: interaction
+  description: "Resume video playback on YouTube"
+  element: video player
+  action:
+    type: press
+    key: "k"

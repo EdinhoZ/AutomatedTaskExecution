@@ -28,7 +28,9 @@ export const INTENTS = {
   verify_cart_item: { roles: ["Then"], arguments: ["query"] },
   remove_from_cart: { roles: ["Given", "When"], arguments: [] },
   clear_cart: { roles: ["Given", "When"], arguments: [] },
-  wait: { roles: ["Given", "When", "Then"], arguments: ["seconds"] }
+  wait: { roles: ["Given", "When", "Then"], arguments: ["seconds"] },
+  pause_video: { roles: ["Given", "When"], arguments: [] },
+  resume_video: { roles: ["Given", "When"], arguments: [] }
 } as const satisfies Record<string, IntentContract>;
 
 export type Intent = keyof typeof INTENTS;

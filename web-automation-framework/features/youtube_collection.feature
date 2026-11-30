@@ -19,5 +19,5 @@ Feature: YouTube watch list collection and playback
       """
     When click element="watch list queue"
     Then verify visible element="video player"
-    When press key="k" element="video player"
+    When pause video
     Then wait seconds="10"
